@@ -1,5 +1,8 @@
 # Changelog
 
+## v4.3.2 (2026-12-18)
+Remove deprecated PHP filters and cURL cleanup on the master release line.
+
 ## v4.3.0 (2021-09-01)
 Added filter for content vars
 
