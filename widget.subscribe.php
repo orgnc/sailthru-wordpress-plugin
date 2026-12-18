@@ -112,11 +112,11 @@ class Sailthru_Subscribe_Widget extends WP_Widget {
 	public function update( $new_instance, $old_instance ) {
 
 		$instance = [
-			'title'               => filter_var( $new_instance['title'], FILTER_SANITIZE_STRING ),
-			'source'              => filter_var( $new_instance['source'], FILTER_SANITIZE_STRING ),
-			'lo_event_name'       => filter_var( $new_instance['lo_event_name'], FILTER_SANITIZE_STRING ),
-			'reset_optout_status' => filter_var ( $new_instance[ 'reset_optout_status' ], FILTER_SANITIZE_STRING ),
-			'hide_title_status'   => filter_var ( $new_instance[ 'hide_title_status' ], FILTER_SANITIZE_STRING ),
+			'title'               => sailthru_sanitize_option_text( $new_instance['title'] ?? '' ),
+			'source'              => sailthru_sanitize_option_text( $new_instance['source'] ?? '' ),
+			'lo_event_name'       => sailthru_sanitize_option_text( $new_instance['lo_event_name'] ?? '' ),
+			'reset_optout_status' => sailthru_sanitize_option_text( $new_instance[ 'reset_optout_status' ] ?? '' ),
+			'hide_title_status'   => sailthru_sanitize_option_text( $new_instance[ 'hide_title_status' ] ?? '' ),
 		];
 
 		$customfields = get_option( 'sailthru_forms_options' );

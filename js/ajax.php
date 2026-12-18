@@ -44,13 +44,13 @@ if( isset( $_POST['sailthru_action'] ) ) {
 			}
 
 			if ( isset( $_POST['first_name'] ) && !empty( $_POST['first_name'] ) ){
-				$first_name = filter_var( trim( sanitize_text_field( $_POST['first_name'] ) ), FILTER_SANITIZE_STRING );
+				$first_name = trim( sanitize_text_field( $_POST['first_name'] ) );
 			} else {
 				$first_name = '';
 			}
 
 			if ( isset( $_POST['last_name'] ) && !empty( $_POST['last_name'] ) ){
-				$last_name = filter_var( trim( sanitize_text_field( $_POST['last_name'] ) ), FILTER_SANITIZE_STRING ) ;
+				$last_name = trim( sanitize_text_field( $_POST['last_name'] ) ) ;
 			} else {
 				$last_name = '';
 			}

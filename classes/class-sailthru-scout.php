@@ -239,8 +239,8 @@ class Sailthru_Scout_Widget extends WP_Widget {
 	public function update( $new_instance, $old_instance ) {
 
 		$instance                         = array();
-		$instance['title']                = filter_var( $new_instance['title'], FILTER_SANITIZE_STRING );
-		$instance['sailthru_spm_section'] = filter_var( $new_instance['sailthru_spm_section'], FILTER_SANITIZE_STRING );
+		$instance['title']                = sailthru_sanitize_option_text( $new_instance['title'] ?? '' );
+		$instance['sailthru_spm_section'] = sailthru_sanitize_option_text( $new_instance['sailthru_spm_section'] ?? '' );
 
 		return $instance;
 
