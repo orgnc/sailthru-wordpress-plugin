@@ -616,21 +616,21 @@ function sailthru_setup_handler( $input ) {
 	$output = array();
 	// api key
 	if ( isset( $input['sailthru_api_key'] ) ) {
-		$output['sailthru_api_key'] = filter_var( $input['sailthru_api_key'], FILTER_SANITIZE_STRING );
+		$output['sailthru_api_key'] = sailthru_sanitize_option_text( $input['sailthru_api_key'] );
 	} else {
 		$output['sailthru_api_key'] = false;
 	}
 
 	// api secret
 	if ( isset( $input['sailthru_api_secret'] ) ) {
-		$output['sailthru_api_secret'] = filter_var( $input['sailthru_api_secret'], FILTER_SANITIZE_STRING );
+		$output['sailthru_api_secret'] = sailthru_sanitize_option_text( $input['sailthru_api_secret'] );
 	} else {
 		$output['sailthru_api_secret'] = false;
 	}
 
 	// customer Id
 	if ( isset( $input['sailthru_customer_id'] ) ) {
-		$output['sailthru_customer_id'] = filter_var( $input['sailthru_customer_id'], FILTER_SANITIZE_STRING );
+		$output['sailthru_customer_id'] = sailthru_sanitize_option_text( $input['sailthru_customer_id'] );
 	} else {
 		$output['sailthru_customer_id'] = '';
 	}
@@ -649,7 +649,7 @@ function sailthru_setup_handler( $input ) {
 		// If the customer is overriding verification store the SPM value in the settings. 
 		if ( isset( $input['features']['spm_enabled'] ) ) {
 			
-			$output['features']['spm_enabled'] = filter_var( $input['features']['spm_enabled'], FILTER_SANITIZE_STRING );
+			$output['features']['spm_enabled'] = sailthru_sanitize_option_text( $input['features']['spm_enabled'] );
 
 			if ( '1' === $output['features']['spm_enabled'] ) {
 				$st_settings['features']['spm_enabled'] = '1';
@@ -670,7 +670,7 @@ function sailthru_setup_handler( $input ) {
 
 			if ( $settings ) {
 				// Get the Customer ID from Sailthru.
-				$output['sailthru_customer_id'] = filter_var( $settings['customer_id'], FILTER_SANITIZE_STRING );
+				$output['sailthru_customer_id'] = sailthru_sanitize_option_text( $settings['customer_id'] );
 
 				$st_settings = array(
 					'customer_id' => $settings['customer_id'],
@@ -696,45 +696,45 @@ function sailthru_setup_handler( $input ) {
 	// recaptcha settings
     $output['google_recaptcha_site_key'] = '';
     if ( isset( $input['google_recaptcha_site_key'] ) ) {
-        $output['google_recaptcha_site_key'] = filter_var( $input['google_recaptcha_site_key'], FILTER_SANITIZE_STRING );
+        $output['google_recaptcha_site_key'] = sailthru_sanitize_option_text( $input['google_recaptcha_site_key'] );
     }
 
     $output['google_recaptcha_secret'] = '';
     if ( isset( $input['google_recaptcha_secret'] ) ) {
-        $output['google_recaptcha_secret'] = filter_var( $input['google_recaptcha_secret'], FILTER_SANITIZE_STRING );
+        $output['google_recaptcha_secret'] = sailthru_sanitize_option_text( $input['google_recaptcha_secret'] );
     }
 
 	// javascript type
 	if ( isset( $input['sailthru_js_type'] ) ) {
-		$output['sailthru_js_type'] = filter_var( $input['sailthru_js_type'], FILTER_SANITIZE_STRING );
+		$output['sailthru_js_type'] = sailthru_sanitize_option_text( $input['sailthru_js_type'] );
 	} else {
 		$output['sailthru_js_type'] = '';
 	}
 
 	// auto pageviews
 	if ( isset( $input['sailthru_js_auto_track_pageview'] ) ) {
-		$output['sailthru_js_auto_track_pageview'] = filter_var( $input['sailthru_js_auto_track_pageview'], FILTER_SANITIZE_STRING );
+		$output['sailthru_js_auto_track_pageview'] = sailthru_sanitize_option_text( $input['sailthru_js_auto_track_pageview'] );
 	} else {
 		$output['sailthru_js_auto_track_pageview'] = false;
 	}
 
 	// ignore stored tags
 	if ( isset( $input['sailthru_ignore_personalize_stored_tags'] ) ) {
-		$output['sailthru_ignore_personalize_stored_tags'] = filter_var( $input['sailthru_ignore_personalize_stored_tags'], FILTER_SANITIZE_STRING );
+		$output['sailthru_ignore_personalize_stored_tags'] = sailthru_sanitize_option_text( $input['sailthru_ignore_personalize_stored_tags'] );
 	} else {
 		$output['sailthru_ignore_personalize_stored_tags'] = false;
 	}
 
 	// exclude content
 	if ( isset( $input['sailthru_js_exclude_content'] ) ) {
-		$output['sailthru_js_exclude_content'] = filter_var( $input['sailthru_js_exclude_content'], FILTER_SANITIZE_STRING );
+		$output['sailthru_js_exclude_content'] = sailthru_sanitize_option_text( $input['sailthru_js_exclude_content'] );
 	} else {
 		$output['sailthru_js_exclude_content'] = false;
 	}
 
 	// // horizon domain
 	if ( isset( $input['sailthru_horizon_domain'] ) ) {
-		$output['sailthru_horizon_domain'] = filter_var( $input['sailthru_horizon_domain'], FILTER_SANITIZE_STRING );
+		$output['sailthru_horizon_domain'] = sailthru_sanitize_option_text( $input['sailthru_horizon_domain'] );
 	} else {
 		$output['sailthru_horizon_domain'] = '';
 	}
@@ -796,7 +796,7 @@ function sailthru_setup_handler( $input ) {
 
 	// Content Vars
 	if ( isset( $input['content_vars'] ) ) {
-		$output['content_vars'] = filter_var( $input['content_vars'], FILTER_SANITIZE_STRING );
+		$output['content_vars'] = sailthru_sanitize_option_text( $input['content_vars'] );
 	} else {
 		$output['content_vars'] = '';
 	}
